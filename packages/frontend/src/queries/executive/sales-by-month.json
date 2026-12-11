@@ -1,0 +1,51 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Monthly internet sales trend from BIMDemo master_semantic_model",
+  "data": { "name": "table" },
+  "mark": {
+    "type": "area",
+    "line": true,
+    "point": true,
+    "opacity": 0.22
+  },
+  "encoding": {
+    "x": {
+      "field": "period",
+      "type": "temporal",
+      "title": "Month",
+      "axis": {
+        "format": "%b %Y"
+      }
+    },
+    "y": {
+      "field": "internetSales",
+      "type": "quantitative",
+      "title": "Internet Sales"
+    },
+    "tooltip": [
+      {
+        "field": "periodLabel",
+        "type": "nominal",
+        "title": "Period"
+      },
+      {
+        "field": "internetSales",
+        "type": "quantitative",
+        "title": "Internet Sales",
+        "format": "$,.0f"
+      },
+      {
+        "field": "grossProfit",
+        "type": "quantitative",
+        "title": "Gross Profit",
+        "format": "$,.0f"
+      },
+      {
+        "field": "orderQuantity",
+        "type": "quantitative",
+        "title": "Units Sold",
+        "format": ",.0f"
+      }
+    ]
+  }
+}

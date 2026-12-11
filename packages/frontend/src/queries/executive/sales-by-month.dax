@@ -1,0 +1,13 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    'gold_dimdate'[Year],
+    'gold_dimdate'[Month_Of_Year],
+    'gold_dimdate'[Month_Name],
+    /*FILTERS*/
+    "Internet Sales", SUM('gold_factinternetsales'[Sales_Amount]),
+    "Gross Profit", SUM('gold_factinternetsales'[Sales_Amount]) - SUM('gold_factinternetsales'[Total_Product_Cost]),
+    "Order Quantity", SUM('gold_factinternetsales'[Order_Quantity])
+)
+ORDER BY
+    'gold_dimdate'[Year] ASC,
+    'gold_dimdate'[Month_Of_Year] ASC

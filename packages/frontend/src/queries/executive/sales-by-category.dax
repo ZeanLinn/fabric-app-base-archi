@@ -1,0 +1,14 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    'gold_dimproductcategory'[Category_Name],
+    /*FILTERS*/
+    "Internet Sales", SUM('gold_factinternetsales'[Sales_Amount]),
+    "Gross Profit", SUM('gold_factinternetsales'[Sales_Amount]) - SUM('gold_factinternetsales'[Total_Product_Cost]),
+    "Gross Margin Pct", DIVIDE(
+        SUM('gold_factinternetsales'[Sales_Amount]) - SUM('gold_factinternetsales'[Total_Product_Cost]),
+        SUM('gold_factinternetsales'[Sales_Amount])
+    ),
+    "Order Quantity", SUM('gold_factinternetsales'[Order_Quantity])
+)
+ORDER BY
+    [Internet Sales] DESC

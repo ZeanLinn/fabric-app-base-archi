@@ -1,0 +1,53 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Internet sales by product category from BIMDemo master_semantic_model",
+  "data": { "name": "table" },
+  "mark": {
+    "type": "bar",
+    "cornerRadiusEnd": 4
+  },
+  "encoding": {
+    "y": {
+      "field": "categoryName",
+      "type": "nominal",
+      "sort": "-x",
+      "title": "Product Category"
+    },
+    "x": {
+      "field": "internetSales",
+      "type": "quantitative",
+      "title": "Internet Sales"
+    },
+    "tooltip": [
+      {
+        "field": "categoryName",
+        "type": "nominal",
+        "title": "Category"
+      },
+      {
+        "field": "internetSales",
+        "type": "quantitative",
+        "title": "Internet Sales",
+        "format": "$,.0f"
+      },
+      {
+        "field": "grossProfit",
+        "type": "quantitative",
+        "title": "Gross Profit",
+        "format": "$,.0f"
+      },
+      {
+        "field": "grossMarginPct",
+        "type": "quantitative",
+        "title": "Gross Margin",
+        "format": ".1%"
+      },
+      {
+        "field": "orderQuantity",
+        "type": "quantitative",
+        "title": "Units Sold",
+        "format": ",.0f"
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+# Sanitized starter configuration for cloning `fabric-app-base-archi` into a new
+# client project. Copy to `rayfin/rayfin.yml` and register your target OneLake
+# connectors via `npx rayfin connector add`.
+
+id: my-fabric-app
+name: My Fabric App
+version: 1.0.0
+services:
+  auth:
+    enabled: true
+    fabric:
+      enabled: true
+      externalEntraExchange: true
+    password:
+      enabled: false
+    allowedRedirectUris:
+      - http://localhost:5173
+      - http://localhost:5174
+  # Enable `data` (and optionally `storage`) only if the project needs app-owned
+  # write-back tables or OneLake file uploads. Keep both `false` for pure
+  # read-only OneLake analytics dashboards.
+  data:
+    enabled: false
+    path: packages/data
+    buildCommand: npm run build
+    dialect: mssql
+  storage:
+    enabled: false
+    path: packages/storage
+  staticHosting:
+    enabled: true
+    path: packages/frontend
+    folder: dist
+    buildCommand: npm run build:fabric
+    indexDocument: index.html
+    assetAccess: protected
+    embedded:
+      only: false
+  functions:
+    enabled: false
+# Add connectors with `npx rayfin connector add` (keep `--auth delegated` for
+# per-user Fabric/OneLake governance):
+# connectors: []

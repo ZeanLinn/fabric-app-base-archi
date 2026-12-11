@@ -1,0 +1,55 @@
+id: fb-app
+name: fb_app
+version: 1.0.0
+services:
+  storage:
+    enabled: true
+    path: packages/storage
+  auth:
+    enabled: true
+    fabric:
+      enabled: true
+      externalEntraExchange: true
+    password:
+      enabled: false
+    allowedRedirectUris:
+      - http://localhost:5173
+      - http://localhost:5174
+      - http://127.0.0.1:5174
+      - https://mild-falls-81d34f8c09-eastasia.webapp.fabricapps.net
+  data:
+    enabled: true
+    path: packages/data
+    buildCommand: npm run build
+    dialect: mssql
+  staticHosting:
+    enabled: true
+    path: packages/frontend
+    folder: dist
+    buildCommand: npm run build:fabric
+    indexDocument: index.html
+    assetAccess: protected
+    embedded:
+      only: false
+  functions:
+    enabled: false
+connectors:
+  - name: master_model
+    config:
+      workspaceId: 11315416-7e83-4dc4-8590-4d6c6033ab94
+      itemId: 9b3cb3e7-5087-45df-9d6e-db7ad3934da6
+    auth:
+      type: delegated
+    version: "1"
+    operations:
+      - name: executeQuery
+    type: fabric-semanticmodel
+  - name: gold_lakehouse
+    type: fabric-sqlanalytics
+    config:
+      workspaceId: 11315416-7e83-4dc4-8590-4d6c6033ab94
+      itemId: 8306636c-9e5a-41d9-8387-c49076cd84d2
+    auth:
+      type: delegated
+    operations:
+      - name: read
