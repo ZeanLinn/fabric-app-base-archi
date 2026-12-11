@@ -3,6 +3,7 @@ import {
   Database,
   FolderLock,
   Layers,
+  MessageSquareText,
   Moon,
   ShieldCheck,
   Sun,
@@ -28,6 +29,12 @@ const GoldLakehouseModule = lazy(() =>
   }))
 );
 
+const ExecutiveNotesModule = lazy(() =>
+  import('@/components/modules/executive-notes.module').then((m) => ({
+    default: m.ExecutiveNotesModule,
+  }))
+);
+
 const AttachmentsVaultModule = lazy(() =>
   import('@/components/modules/attachments-vault.module').then((m) => ({
     default: m.AttachmentsVaultModule,
@@ -37,6 +44,7 @@ const AttachmentsVaultModule = lazy(() =>
 const MODULE_ICONS: Record<ModuleId, typeof BarChart3> = {
   dashboard: BarChart3,
   lakehouse: Database,
+  notes: MessageSquareText,
   files: FolderLock,
 };
 
@@ -121,8 +129,12 @@ function App() {
             role="tablist"
             aria-label="Baseline capability modules"
             className={cn(
-              'grid grid-cols-1 gap-200',
-              enabledModules.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'
+              'grid grid-cols-1 gap-200 sm:grid-cols-2',
+              enabledModules.length >= 4
+                ? 'lg:grid-cols-4'
+                : enabledModules.length === 3
+                  ? 'lg:grid-cols-3'
+                  : 'lg:grid-cols-2'
             )}
           >
             {enabledModules.map((tab) => {
@@ -168,6 +180,7 @@ function App() {
           <Suspense fallback={<ModuleLoadingFallback />}>
             {activeTab === 'dashboard' ? <ExecutiveDashboardModule /> : null}
             {activeTab === 'lakehouse' ? <GoldLakehouseModule /> : null}
+            {activeTab === 'notes' ? <ExecutiveNotesModule /> : null}
             {activeTab === 'files' ? <AttachmentsVaultModule /> : null}
           </Suspense>
         </main>

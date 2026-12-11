@@ -1,4 +1,4 @@
-export type ModuleId = 'dashboard' | 'lakehouse' | 'files';
+export type ModuleId = 'dashboard' | 'lakehouse' | 'notes' | 'files';
 
 export interface AppShellModuleConfig {
   id: ModuleId;
@@ -15,11 +15,6 @@ export interface AppShellConfig {
   modules: readonly AppShellModuleConfig[];
 }
 
-/**
- * Single customization point when cloning `fabric-app-base-archi` for a new
- * client project. Toggle modules off (`enabled: false`) or rebrand here without
- * changing authentication, routing, or client bootstrap code.
- */
 export const APP_SHELL_CONFIG: AppShellConfig = {
   appName: 'Fabric App Baseline',
   subtitle: 'OneLake Analytics & Operational Shell · Delegated Entra SSO',
@@ -36,6 +31,12 @@ export const APP_SHELL_CONFIG: AppShellConfig = {
       id: 'lakehouse',
       label: 'Gold Lakehouse',
       caption: 'LH_Gold · GraphQL',
+      enabled: true,
+    },
+    {
+      id: 'notes',
+      label: 'Executive Notes',
+      caption: 'Write-back · SQL DB',
       enabled: true,
     },
     {
