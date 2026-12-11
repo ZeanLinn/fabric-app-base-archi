@@ -25,6 +25,7 @@
     "@microsoft/rayfin-auth-provider-fabric": "^2.1.0",
     "@microsoft/rayfin-client": "^2.1.0",
     "@microsoft/rayfin-connector-fabric-graphql": "^2.1.0",
+    "@microsoft/rayfin-connector-fabric-iq-mcp": "^2.1.0",
     "@microsoft/rayfin-connector-fabric-semanticmodel": "^2.1.0",
     "@microsoft/rayfin-connectors": "^2.1.0",
     "@microsoft/rayfin-data": "^2.1.0",

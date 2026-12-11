@@ -9,6 +9,10 @@ vi.mock('@/components/modules/gold-lakehouse.module', () => ({
   GoldLakehouseModule: () => <div>Gold Lakehouse Mock</div>,
 }));
 
+vi.mock('@/components/modules/fabric-iq-qa.module', () => ({
+  FabricIqQaModule: () => <div>Fabric IQ Q&amp;A Mock</div>,
+}));
+
 vi.mock('@/components/modules/attachments-vault.module', () => ({
   AttachmentsVaultModule: () => <div>Attachments Vault Mock</div>,
 }));
@@ -16,7 +20,7 @@ vi.mock('@/components/modules/attachments-vault.module', () => ({
 import App from '@/App';
 
 describe('App', () => {
-  it('renders the Fabric App Baseline shell and lazy-switches across all 3 capability modules', async () => {
+  it('renders the Fabric App Baseline shell and lazy-switches across all 4 capability modules', async () => {
     render(<App />);
     expect(
       screen.getByRole('heading', { name: 'Fabric App Baseline' })
@@ -25,6 +29,9 @@ describe('App', () => {
 
     fireEvent.click(screen.getByRole('tab', { name: /Gold Lakehouse/i }));
     expect(await screen.findByText('Gold Lakehouse Mock')).toBeVisible();
+
+    fireEvent.click(screen.getByRole('tab', { name: /AI Q&A/i }));
+    expect(await screen.findByText('Fabric IQ Q&A Mock')).toBeVisible();
 
     fireEvent.click(screen.getByRole('tab', { name: /Files/i }));
     expect(await screen.findByText('Attachments Vault Mock')).toBeVisible();
