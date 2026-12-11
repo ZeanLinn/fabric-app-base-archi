@@ -12,8 +12,13 @@ import type {
 } from '@microsoft/rayfin-connectors';
 // #endregion rayfin:app-owned
 
+import { fabricIqMcp } from '@microsoft/rayfin-connector-fabric-iq-mcp';
 import { fabricSemanticModel } from '@microsoft/rayfin-connector-fabric-semanticmodel';
 
+import {
+  connectorConfig as fabricIqConfig,
+  type FabricIqSchema as fabricIqSchema,
+} from '../../../../rayfin/connectors/fabric_iq/schema';
 import {
   connectorConfig as goldLakehouseConfig,
   type GoldLakehouseSchema as goldLakehouseSchema,
@@ -24,15 +29,18 @@ import {
 } from '../../../../rayfin/connectors/master_model/schema';
 
 export type AppConnectorsSchema = {
+  fabric_iq: fabricIqSchema;
   gold_lakehouse: goldLakehouseSchema;
   master_model: masterModelSchema;
 };
 
 export const connectorConfigs = {
+  fabric_iq: fabricIqConfig,
   gold_lakehouse: goldLakehouseConfig,
   master_model: masterModelConfig,
 } satisfies ConnectorConfigs<AppConnectorsSchema>;
 
 export const connectorRuntimes: ConnectorsRuntime = {
+  fabric_iq: fabricIqMcp(),
   master_model: fabricSemanticModel(),
 };
